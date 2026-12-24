@@ -12,7 +12,7 @@ server:
   port: 8097
 
 issuer:
-  url: http://127.0.0.1:8091
+  url: ${ISSUER_URL:http://localhost:8091}
 
 management:
   endpoints:
