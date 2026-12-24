@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: Proxy
+  profiles:
+    default: dev
+    group:
+      dev:
+        - logging
+        - spring-docs
+
+server:
+  port: 8097
+
+issuer:
+  url: ${ISSUER_URL:http://localhost:8091}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - "health"
+          - "shutdown"
+  endpoint:
+    health:
+      show-details: "never"
+    shutdown:
+      enabled: true
+
